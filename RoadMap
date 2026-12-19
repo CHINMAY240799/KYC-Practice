@@ -1,0 +1,44 @@
+
+
+## 30-Day Timetable
+
+### Week 1: Spring Boot Coding (as you have it)
+- Day 1: JPA and JPQL
+- Day 2: Multithreading 1
+- Day 3: Multithreading 2
+- Day 4: Microservices
+- Day 5: Microservices
+- Day 6: Stream API
+- Day 7: Review and practice
+
+### Week 2: KYC core, the application and its workflow
+- **Day 8: Project setup.** Done when: Spring Boot 3, PostgreSQL, and Docker Compose start with one command, and Flyway creates the first tables (user, application, status history, audit log, outbox).
+- **Day 9: Application module.** Done when: you can create an application, save form sections, and fetch the current one, with Jakarta validation and a global exception handler (`@RestControllerAdvice`).
+- **Day 10: State machine.** Done when: the status enum and transition table refuse invalid moves, with unit tests for every allowed and forbidden transition.
+- **Day 11: Submit flow.** Done when: submit is blocked until the required CIP fields and consent exist, and it freezes a snapshot of the data.
+- **Day 12: Safety layers.** Done when: idempotency key, optimistic locking (`@Version`), a one-active-application unique index, and history, audit, and outbox rows in one transaction all work.
+- **Day 13: Tests.** Done when: Testcontainers integration tests and a parallel-request test prove that a double submit creates one result and two simultaneous updates produce a conflict.
+- **Day 14: Review and practice.** Done when: you demo this week in Swagger and explain the state machine, idempotency, and locking aloud.
+
+### Week 3: Security, documents, async verification
+- **Day 15: Authentication.** Done when: register and login work with JWT, BCrypt, and the roles CUSTOMER, OFFICER, SENIOR_OFFICER, ADMIN, and AUDITOR.
+- **Day 16: Authorization.** Done when: refresh-token rotation, login lockout, `@PreAuthorize`, and the ownership check (someone else's record returns 404) are in place and tested.
+- **Day 17: Document upload.** Done when: streaming upload with a 10 MB limit and real file-type detection (Apache Tika) stores files through a `FileStorage` interface on local disk.
+- **Day 18: Document security.** Done when: per-file AES-GCM encryption works, the audited view endpoint exists, and ClamAV runs in Docker and catches the EICAR test file.
+- **Day 19: Async backbone.** Done when: the outbox publisher sends events to Kafka, the verification worker consumes them, and there is a provider adapter interface with mock providers (pass, fail, inconclusive, timeout).
+- **Day 20: Resilience.** Done when: Resilience4j timeouts and retries, a dead-letter topic, and an idempotent consumer work, and a failing provider sends the case to NEEDS_REVIEW.
+- **Day 21: Review and practice.** Done when: you run the failure drills (duplicate message, provider timeout, flipped byte in a stored file) and explain each.
+
+### Week 4: Decisions, review, quality, polish
+- **Day 22: Risk and decisions.** Done when: config-driven risk rating and decision rules produce auto-approve, manual review, or ask-customer, and each decision records the rule version.
+- **Day 23: Case review.** Done when: the officer queue (with keyset pagination), claim, approve, reject, and request-more-info all work.
+- **Day 24: Controls.** Done when: maker-checker (approver is not the submitter), senior-officer approval for high risk, customer-safe status messages, and a 30-day expiry job are in place.
+- **Day 25: Notification and observability.** Done when: email goes to MailHog through a Kafka consumer, and Actuator and Micrometer metrics plus PII-masked structured logs are working.
+- **Day 26: Quality and numbers.** Done when: GitHub Actions runs build and tests, a k6 load test gives you real figures (requests per second, p95), and you have added indexes and checked them with EXPLAIN.
+- **Day 27: Polish.** Done when: the README has an architecture diagram, setup steps, and a demo script covering approve, manual review, reject, and more-info paths. Record a 5-minute demo.
+- **Day 28: Review and practice.** Done when: you do a full mock interview on the project, with me asking follow-ups.
+
+### Week 5: Wrap-up and consolidation
+- **Day 29: Stretch and rehearsal.** Done when: you have rehearsed the top 15 Q&A aloud. Optional if time allows: a resumable storage-migration job from local disk to MinIO with checksum reconciliation.
+- **Day 30: Overall review and self-assessment.** Done when: you have a one-page cheat sheet, a gap list with fixes, and a final polished demo.
+
